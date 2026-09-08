@@ -350,6 +350,7 @@ for scr in bpy.data.screens:
             ar.spaces.active.shading.type='SOLID';ar.spaces.active.shading.color_type='MATERIAL';ar.spaces.active.clip_end=1000;ar.spaces.active.region_3d.view_perspective='CAMERA'
 for o in bpy.context.selected_objects:o.select_set(False)
 readme=bpy.data.texts.new('READ ME | 模型范围与精度');readme.write('北京天坛祈年殿外观重建。单位：米。北 +Y，南立面 -Y。主体与三层祈谷坛已建；内饰留后续。外檐柱径向直径24.2m；下檐外径32.72m；坛面直径90.3/79.3/68.2m，高5.2m；地面至宝顶38.13m。公开尺寸口径存在差异，分层高度、瓦件数量、斗拱构造、雕纹是照片比例重建，非测绘级模型。集合01—08是外观，09为可隐藏的简化承重骨架，90为灯光相机。骨架为几何支撑示意，非真实榫卯测绘，未做承载力验算。彩画是参考实物重新绘制的平光蓝绿金色贴图，已打包，源文件在textures。详见项目references/SOURCES.md。')
+exec(compile(open(os.path.join(ROOT,'scripts','organize_scene.py'),encoding='utf-8').read(),'organize_scene.py','exec'))
 bpy.ops.file.pack_all()
 s.render.filepath='//01_south_hero.png'
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'Temple_of_Heaven_Qiniandian.blend'))

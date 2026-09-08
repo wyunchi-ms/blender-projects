@@ -145,7 +145,7 @@ for label,n,beam in [('下檐斗拱',120,beams[1]),('中檐斗拱',108,beams[2])
     closest_bridge=min(gap_candidates,key=lambda x:x['sampled_gap_m']) if gap_candidates else None
     bracket_audits.append({'ring':label,'repetitions_in_model':n,'sample':'one south-facing radial assembly; rotational repetitions assumed from generator','nodes':[{'id':i,'name':g.name,'bounds':g.bounds()} for i,g in enumerate(nodes)],'contact_edges':edges,'not_connected_to_ring_beam':detached,'connected_node_count':len(reached),'node_count':len(nodes),'closest_sample_to_connected_group':closest_bridge})
 
-ground=[geometry(o) for o in objects if o.type=='MESH' and (any(c.name.startswith(('01 |','03 |','08 |')) for c in o.users_collection)) and not any(s in o.name for s in ['浮雕','石缝','斜栏板','御路石'])]
+ground=[geometry(o) for o in objects if o.type=='MESH' and (any(s in o.name for s in ['层台基','坛面铺装','广场基底','阶侧承托石','环形压边石']) or o.name=='九级石阶')]
 for _,vs,fs in islands(geometry(objects['九级石阶'])):
     if len(vs)==8:
         STEP_SOLIDS.append((Vector(tuple(min(v[k] for v in vs) for k in range(3))),Vector(tuple(max(v[k] for v in vs) for k in range(3)))))

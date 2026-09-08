@@ -1,6 +1,6 @@
 {
   "model": "Temple_of_Heaven_Qiniandian.blend",
-  "sha256": "3c5d648acfdcbfeb4816a6267fa5b88b9785351251fa4eeb3dfff57f2b23da30",
+  "sha256": "7c8819ea29d50bcf69d602e50e632946e25fc5e4a99d522e0a18c001d227a357",
   "blender_version": "5.2.1 LTS",
   "contact_tolerance_m": 0.001,
   "scope": "Geometric support plausibility only. No mass/material/connection stiffness/wind/seismic/FEM model. A touching surface is not a rated joint; disconnected shader surfaces and decorative overlays are not structural members.",
