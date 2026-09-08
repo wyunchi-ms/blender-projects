@@ -13,7 +13,7 @@
 
 ![祈年殿整体](projects/temple_of_heaven/output/01_south_hero.png)
 
-[檐部彩画近景](projects/temple_of_heaven/output/03_eaves_detail.png) · [原创贴图](projects/temple_of_heaven/textures/hexicaihua_albedo_v2.png) · [尺寸与参考来源](projects/temple_of_heaven/references/SOURCES.md)
+[支撑校验与修复报告](projects/temple_of_heaven/output/audit/PHYSICAL_SUPPORT_AUDIT.md) · [檐部彩画近景](projects/temple_of_heaven/output/03_eaves_detail.png) · [原创贴图](projects/temple_of_heaven/textures/hexicaihua_albedo_v2.png) · [尺寸与参考来源](projects/temple_of_heaven/references/SOURCES.md)
 
 ### 林肯号航空母舰 · CVN-72
 
@@ -27,7 +27,7 @@
 projects/
 ├── temple_of_heaven/
 │   ├── README.md
-│   ├── scripts/       # 生成、渲染及穿模检查脚本
+│   ├── scripts/       # 生成、渲染、穿模及支撑校验脚本
 │   ├── references/    # 参数来源、参考照片及署名
 │   ├── textures/      # 原创彩画贴图及生成提示词
 │   └── output/        # 最终模型、预览及检查报告

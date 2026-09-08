@@ -80,7 +80,7 @@ def relief(batch,r,a,z,w,h):
 terraces=[(45.15,0,1.73),(39.65,1.73,3.46),(34.1,3.46,5.2)]
 for k,(r,z0,z1) in enumerate(terraces):
     lathe('第%d层台基 | Ø %.2f m'%(k+1,r*2),[(0,z0),(r-.3,z0),(r,z0+.12),(r,z0+.28),(r-.22,z0+.4),(r-.28,z1-.4),(r+.03,z1-.27),(r+.06,z1-.08),(r-.04,z1),(0,z1)],stone,512)
-    cylinder('坛面铺装 %d'%k,r-.28,z1+.005,.035,paving,n=512)
+    cylinder('坛面铺装 %d'%k,r-.28,z1-.01,.05,paving,n=512)
     lathe('环形压边石 %d'%k,[(r-.7,z1+.055),(r+.08,z1+.055),(r+.08,z1-.08)],stoneLight,512)
     seams=Batch('台基分块石缝 %d'%k,stoneDark)
     for i in range(180):
@@ -131,9 +131,15 @@ for ti,(r,z0,z1) in enumerate(terraces):
             # One continuous sloped solid: no overlapping coplanar block faces.
             vv=[local(x+dx,rr,zz+hh,a) for dx in [-.095,.095] for rr,zz,hh in [(outer,z0,.20),(inner,z1,.20),(inner,z1,.96),(outer,z0,.96)]]
             stairrail.add(vv,[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
+            # Solid sloping cheek beneath each rail, seated in the lower terrace.
+            slope=(z1-z0)/length;end=.22
+            toppts=[local(x+dx,rr,zz,a) for dx,rr,zz in [(-.32,outer+end,z0+.15-end*slope),(.32,outer+end,z0+.15-end*slope),(.32,inner-end,z1+.15+end*slope),(-.32,inner-end,z1+.15+end*slope)]]
+            bottompts=[(px,py,z0-.05) for px,py,pz in toppts]
+            mesh('阶侧承托石 %d %.3f %.2f'%(ti,a,x),toppts+bottompts,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],stone)
         if wide:
             vs=[local(x,y,z,a) for x,y,z in [(-2.0,outer,z0+.05),(2.0,outer,z0+.05),(2.0,inner,z1+.05),(-2.0,inner,z1+.05)]]
-            mesh('御路石 %d %s'%(ti,a),vs,[(0,1,2,3)],stone)
+            lower=[(px,py,z0-.05) for px,py,pz in vs]
+            mesh('御路石 %d %s'%(ti,a),vs+lower,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],stone)
             for j in range(7):
                 t=(j+.5)/7;rr=outer-length*t;zz=z0+(z1-z0)*t+.10
                 pts=[local(1.6*(u/30-.5),rr+.15*sin(u/30*4*pi),zz+.05*sin(u/30*4*pi),a) for u in range(31)]
@@ -200,15 +206,15 @@ mask=nt.nodes.new('ShaderNodeMapRange');mask.inputs['From Min'].default_value=.1
 coll('05 | 梁枋彩画 · 三层檐下斗拱')
 def painted_ring(name,r,z,h,n):
     # Texture lives ON the curved beam surface, not on intersecting flat decals.
-    lathe(name+' 木基层',[(r-.24,z),(r-.04,z),(r-.04,z+h),(r-.24,z+h)],blue,n=384)
+    lathe(name+' 木基层',[(r-.24,z),(r-.0005,z),(r-.0005,z+h),(r-.24,z+h),(r-.24,z)],blue,n=n*64)
     rim=Batch(name+' 金绿线脚',ochre)
     for dz in [.035,h-.035]:arc(rim,r+.026,z+dz,0,2*pi,.032,256)
     for i in range(n):
         a=2*pi*i/n;b=2*pi*(i+1)/n;vs=[];uv=[];v0,v1=(.506,.994) if i%2==0 else (.006,.494)
-        for k in range(25):
-            th=a+(b-a)*k/24
-            vs.extend([polar(r,th,z+.06),polar(r,th,z+h-.06)]);uv.extend([(k/24,v0),(k/24,v1)])
-        mesh(name+' 原创龙凤画心 %03d'%i,vs,[(2*k,2*k+2,2*k+3,2*k+1) for k in range(24)],paint,True,uv)
+        for k in range(65):
+            th=a+(b-a)*k/64
+            vs.extend([polar(r,th,z+.06),polar(r,th,z+h-.06)]);uv.extend([(k/64,v0),(k/64,v1)])
+        mesh(name+' 原创龙凤画心 %03d'%i,vs,[(2*k,2*k+2,2*k+3,2*k+1) for k in range(64)],paint,True,uv)
         rim.tube([polar(r+.035,a,z+.02),polar(r+.035,a,z+h-.02)],.027,6)
     rim.finish(True)
 painted_ring('下檐额枋',12.18,12.8,.94,12)
@@ -229,7 +235,7 @@ def bracket_ring(label,r,z,n,reach,height):
             (bg if level%2==0 else bb).add(vs,[tuple(reversed(range(l))),tuple(range(l,2*l))]+[(j,(j+1)%l,(j+1)%l+l,j+l) for j in range(l)])
             for x in [-w*.32,w*.32]:bb.cube(local(x,rr,zz+.33,a),(.23,.36,.23),a-pi/2)
             trim.tube([local(x,rr+.18,zz+y,a) for x,y in coords[:7]],.019,5)
-            bg.cube(polar(rr+.28,a,zz+.20),(.85,.20,.17),a)
+            bg.cube(polar(rr+.28,a,zz+.20),(.85,.20,.21),a)
         p0=polar(r-.28,a,z+height*.5);p1=polar(r+reach+.5,a,z+height+.24);rafters.tube([p0,p1],.075,8)
         ends.cube(p1,(.17,.16,.16),a)
     bg.finish();bb.finish();trim.finish(True);rafters.finish();ends.finish()
@@ -301,13 +307,17 @@ for o in C.objects:
     if '匾' in o.name:
         o.location.z-=.70
         o.location.y-=1.00
+    if o.name.startswith('匾额 ·'):o.location.y+=.0425
 # Two visible hangers terminate at the plaque top; the plaque clears the eaves.
 hangers=Batch('匾额悬挂铜件',gold)
 for x in [-.74,.74]:hangers.tube([(x,-10.15,28.0),(x,-10.95,28.0)],.045,8)
 hangers.finish(True)
 
+# Minimal load-bearing geometry is independent of ornamental interiors.
+exec(compile(open(os.path.join(ROOT,'scripts','add_support_structure.py'),encoding='utf-8').read(),'add_support_structure.py','exec'))
+
 coll('08 | 室外石坪')
-box('广场基底',(0,0,-.22),(2000,2000,.38),paving)
+box('广场基底',(0,0,-.19),(2000,2000,.38),paving)
 # Paving joint grid rendered via shader, real-world scale.
 nt=paving.node_tree;n=nt.nodes;p=n.get('Principled BSDF')
 tex=n.new('ShaderNodeTexBrick');tex.inputs['Color1'].default_value=(.25,.27,.265,1);tex.inputs['Color2'].default_value=(.34,.35,.33,1);tex.inputs['Mortar'].default_value=(.13,.14,.14,1);tex.inputs['Scale'].default_value=1;tex.inputs['Mortar Size'].default_value=.009;tex.inputs['Brick Width'].default_value=1.2;tex.inputs['Row Height'].default_value=.8
@@ -339,7 +349,7 @@ for scr in bpy.data.screens:
         if ar.type=='VIEW_3D':
             ar.spaces.active.shading.type='SOLID';ar.spaces.active.shading.color_type='MATERIAL';ar.spaces.active.clip_end=1000;ar.spaces.active.region_3d.view_perspective='CAMERA'
 for o in bpy.context.selected_objects:o.select_set(False)
-readme=bpy.data.texts.new('READ ME | 模型范围与精度');readme.write('北京天坛祈年殿外观重建。单位：米。北 +Y，南立面 -Y。主体与三层祈谷坛已建；内饰留后续。外檐柱径向直径24.2m；下檐外径32.72m；坛面直径90.3/79.3/68.2m，高5.2m；地面至宝顶38.13m。公开尺寸口径存在差异，分层高度、瓦件数量、斗拱构造、雕纹是照片比例重建，非测绘级模型。集合01—08是模型，90为灯光相机。彩画是参考实物重新绘制的平光蓝绿金色贴图，已打包，源文件在textures。详见项目references/SOURCES.md。')
+readme=bpy.data.texts.new('READ ME | 模型范围与精度');readme.write('北京天坛祈年殿外观重建。单位：米。北 +Y，南立面 -Y。主体与三层祈谷坛已建；内饰留后续。外檐柱径向直径24.2m；下檐外径32.72m；坛面直径90.3/79.3/68.2m，高5.2m；地面至宝顶38.13m。公开尺寸口径存在差异，分层高度、瓦件数量、斗拱构造、雕纹是照片比例重建，非测绘级模型。集合01—08是外观，09为可隐藏的简化承重骨架，90为灯光相机。骨架为几何支撑示意，非真实榫卯测绘，未做承载力验算。彩画是参考实物重新绘制的平光蓝绿金色贴图，已打包，源文件在textures。详见项目references/SOURCES.md。')
 bpy.ops.file.pack_all()
 s.render.filepath='//01_south_hero.png'
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,'Temple_of_Heaven_Qiniandian.blend'))

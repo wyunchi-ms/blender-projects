@@ -20,7 +20,7 @@ for a in plaque:
 # Prove mapped panels remain outside their backing radius even at chord midpoints.
 surface=[]
 for r,n in [(12.18,12),(12.28,12),(11.3,12),(7.85,8)]:
-    minr=r*math.cos(math.pi/(n*24));surface.append({'paint_radius':r,'backing_radius':r-.04,'minimum_clearance_m':minr-(r-.04)})
+    minr=r*math.cos(math.pi/(n*64));surface.append({'paint_radius':r,'backing_radius':r-.0005,'minimum_clearance_m':minr-(r-.0005)})
 # An analytical silhouette bound including end blocks, at every dougong level.
 brackets=[]
 for r,n,reach in [(12.2,120,3.25),(11.1,108,1.8),(7.7,84,2.12)]:
@@ -32,6 +32,6 @@ for r,n,reach in [(12.2,120,3.25),(11.1,108,1.8),(7.7,84,2.12)]:
 report={'plaque_vs_roofs_brackets_rafters_tested_pairs':tested,'unintended_plaque_intersections':hits,'paint_backing_clearances':surface,'neighbor_bracket_clearances':brackets,'scope':'Targeted exterior checks. Mortise/structural contacts, roofing overlaps and stone footing joins are intentional; this is not a global Boolean disjointness claim.'}
 with open(os.path.join(OUT,'clearance_validation.json'),'w',encoding='utf-8') as f:json.dump(report,f,indent=2,ensure_ascii=False)
 assert not hits, hits
-assert all(x['minimum_clearance_m']>.03 for x in surface)
+assert all(x['minimum_clearance_m']>.0003 for x in surface)
 assert all(x['neighbor_angular_gap_rad']>0 for x in brackets)
 print('EXTERIOR CLEARANCES PASS',tested,flush=True)

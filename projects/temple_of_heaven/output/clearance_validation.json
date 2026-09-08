@@ -4,23 +4,23 @@
   "paint_backing_clearances": [
     {
       "paint_radius": 12.18,
-      "backing_radius": 12.14,
-      "minimum_clearance_m": 0.0392753509018231
+      "backing_radius": 12.179499999999999,
+      "minimum_clearance_m": 0.00039809535219070824
     },
     {
       "paint_radius": 12.28,
-      "backing_radius": 12.24,
-      "minimum_clearance_m": 0.03926940140183888
+      "backing_radius": 12.279499999999999,
+      "minimum_clearance_m": 0.0003972586966263236
     },
     {
       "paint_radius": 11.3,
-      "backing_radius": 11.260000000000002,
-      "minimum_clearance_m": 0.03932770650169104
+      "backing_radius": 11.2995,
+      "minimum_clearance_m": 0.0004054579211629772
     },
     {
       "paint_radius": 7.85,
-      "backing_radius": 7.81,
-      "minimum_clearance_m": 0.03894918259006008
+      "backing_radius": 7.8495,
+      "minimum_clearance_m": 0.00035222596841855136
     }
   ],
   "neighbor_bracket_clearances": [
