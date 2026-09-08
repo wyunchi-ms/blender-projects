@@ -1,0 +1,16 @@
+{
+  "objects": 191,
+  "vertices": 1421310,
+  "faces": 1090730,
+  "dimensions": {
+    "terrace_diameters_m": [
+      90.3,
+      79.3,
+      68.2
+    ],
+    "terrace_height_m": 5.2,
+    "outer_column_diameter_m": 24.2,
+    "lower_eave_diameter_m": 32.72,
+    "ground_to_finial_m": 38.13
+  }
+}

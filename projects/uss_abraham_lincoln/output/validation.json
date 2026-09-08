@@ -1,0 +1,11 @@
+{
+  "invalid_coordinates": [],
+  "empty_meshes": [],
+  "deck_dimensions_m": [
+    333.0,
+    76.79999923706055,
+    0.8600006103515625
+  ],
+  "camera_count": 4,
+  "external_image_dependencies": []
+}

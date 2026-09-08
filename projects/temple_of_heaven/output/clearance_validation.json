@@ -1,0 +1,89 @@
+{
+  "plaque_vs_roofs_brackets_rafters_tested_pairs": 90,
+  "unintended_plaque_intersections": [],
+  "paint_backing_clearances": [
+    {
+      "paint_radius": 12.18,
+      "backing_radius": 12.14,
+      "minimum_clearance_m": 0.0392753509018231
+    },
+    {
+      "paint_radius": 12.28,
+      "backing_radius": 12.24,
+      "minimum_clearance_m": 0.03926940140183888
+    },
+    {
+      "paint_radius": 11.3,
+      "backing_radius": 11.260000000000002,
+      "minimum_clearance_m": 0.03932770650169104
+    },
+    {
+      "paint_radius": 7.85,
+      "backing_radius": 7.81,
+      "minimum_clearance_m": 0.03894918259006008
+    }
+  ],
+  "neighbor_bracket_clearances": [
+    {
+      "ring_radius": 12.2,
+      "level": 0,
+      "neighbor_angular_gap_rad": 0.0052131932560788505
+    },
+    {
+      "ring_radius": 12.2,
+      "level": 1,
+      "neighbor_angular_gap_rad": 0.005447124705497165
+    },
+    {
+      "ring_radius": 12.2,
+      "level": 2,
+      "neighbor_angular_gap_rad": 0.005653198031847419
+    },
+    {
+      "ring_radius": 12.2,
+      "level": 3,
+      "neighbor_angular_gap_rad": 0.005836109875233364
+    },
+    {
+      "ring_radius": 11.1,
+      "level": 0,
+      "neighbor_angular_gap_rad": 0.005828633922193044
+    },
+    {
+      "ring_radius": 11.1,
+      "level": 1,
+      "neighbor_angular_gap_rad": 0.005989745072176721
+    },
+    {
+      "ring_radius": 11.1,
+      "level": 2,
+      "neighbor_angular_gap_rad": 0.006138589477821699
+    },
+    {
+      "ring_radius": 11.1,
+      "level": 3,
+      "neighbor_angular_gap_rad": 0.006276516715635484
+    },
+    {
+      "ring_radius": 7.7,
+      "level": 0,
+      "neighbor_angular_gap_rad": 0.0044572337180306815
+    },
+    {
+      "ring_radius": 7.7,
+      "level": 1,
+      "neighbor_angular_gap_rad": 0.006471966754065986
+    },
+    {
+      "ring_radius": 7.7,
+      "level": 2,
+      "neighbor_angular_gap_rad": 0.007540773236440465
+    },
+    {
+      "ring_radius": 7.7,
+      "level": 3,
+      "neighbor_angular_gap_rad": 0.007842990230112049
+    }
+  ],
+  "scope": "Targeted exterior checks. Mortise/structural contacts, roofing overlaps and stone footing joins are intentional; this is not a global Boolean disjointness claim."
+}
