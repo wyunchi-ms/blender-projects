@@ -43,8 +43,13 @@ projects/
 ## 使用
 
 ```bash
+git lfs install
 git clone https://github.com/wyunchi-ms/blender-projects.git
 ```
+
+模型文件 `*.blend` 使用 Git LFS 存储，克隆前需安装 Git LFS。已有本地仓库请运行 `git lfs install` 和 `git lfs pull` 下载模型实体。预览图、贴图和脚本仍由普通 Git 跟踪。直接下载 GitHub 源码 ZIP 时可能只得到模型的 LFS 指针文件，建议使用上述克隆方式。
+
+新增或更新 `.blend` 后照常执行 `git add`、`git commit` 和 `git push`，Git LFS 会通过推送钩子上传模型。此次配置只迁移当前模型及后续版本，旧提交中的模型仍保留在 Git 历史中。
 
 用 Blender 打开相应项目 `output/` 下的 `.blend`。天坛贴图及中文字体已打包；可切换到材质预览查看贴图，或按 F12 渲染。生成脚本的具体运行方式见各项目 README。脚本从自身位置解析项目目录，因此移动项目文件夹后仍可运行。
 
