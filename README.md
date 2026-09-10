@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [北京天坛 · 祈年殿](projects/temple_of_heaven/) | [下载 .blend](projects/temple_of_heaven/output/Temple_of_Heaven_Qiniandian.blend) | 三重檐、蓝琉璃瓦、斗拱、原创蓝绿金色彩画、三层祈谷坛；内饰待后续制作 |
 | [林肯号航空母舰 · CVN-72](projects/uss_abraham_lincoln/) | [下载 .blend](projects/uss_abraham_lincoln/output/USS_Abraham_Lincoln_CVN72.blend) | 船体、飞行甲板、舰岛、舰载机及外部设施；无内部舱室 |
+| [颍川 · 战后](projects/yingchuan/) | [Blender 动画工程](projects/yingchuan/output/Yingchuan_Night.blend) | 2 分 32 秒、18 镜头低多边形动画，含运镜与中文字幕；MP4 可用脚本导出 |
 
 ### 北京天坛 · 祈年殿
 

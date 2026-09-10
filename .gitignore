@@ -10,6 +10,11 @@
 *.blend.crash.txt
 **/output/preview.png
 **/output/draft_*.png
+# Yingchuan source assets only; rendered media and intermediate output stay local.
+projects/yingchuan/output/*
+!projects/yingchuan/output/Yingchuan_Night.blend
+!projects/yingchuan/output/Yingchuan_Night.srt
+!projects/yingchuan/output/shot_manifest.json
 
 # Python / editor / operating system caches
 __pycache__/
