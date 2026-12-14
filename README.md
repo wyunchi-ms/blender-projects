@@ -6,6 +6,7 @@
 
 | 项目 | 模型 | 说明 |
 | --- | --- | --- |
+| [御剑九重天 · 破界](projects/jiuchongtian/) | [Blender 动画工程](projects/jiuchongtian/output/cinema/Nine_Skies_Rush.blend) | 2 分钟第一人称御剑飞行，含 VR180 相机、GPU 试渲说明和 2D 传送预览脚本 |
 | [北京天坛 · 祈年殿](projects/temple_of_heaven/) | [下载 .blend](projects/temple_of_heaven/output/Temple_of_Heaven_Qiniandian.blend) | 三重檐、蓝琉璃瓦、斗拱、原创蓝绿金色彩画、三层祈谷坛；内饰待后续制作 |
 | [林肯号航空母舰 · CVN-72](projects/uss_abraham_lincoln/) | [下载 .blend](projects/uss_abraham_lincoln/output/USS_Abraham_Lincoln_CVN72.blend) | 船体、飞行甲板、舰岛、舰载机及外部设施；无内部舱室 |
 | [颍川 · 战后](projects/yingchuan/) | [Blender 动画工程](projects/yingchuan/output/Yingchuan_Night.blend) | 2 分 32 秒、18 镜头低多边形动画，含运镜与中文字幕；MP4 可用脚本导出 |
@@ -34,6 +35,10 @@
 
 ```text
 projects/
+├── jiuchongtian/
+│   ├── README.md
+│   ├── scripts/       # 场景生成、双目试渲、2D 传送预览和声音合成
+│   └── output/        # 工程与精选静帧
 ├── temple_of_heaven/
 │   ├── README.md
 │   ├── scripts/       # 生成、渲染、穿模及支撑校验脚本
